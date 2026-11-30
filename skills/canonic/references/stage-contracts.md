@@ -41,3 +41,7 @@ What the human should review before the next stage.
 - A stage changes strategy outside its approved scope.
 - A required human review is implied but not named.
 - The contract points to a giant file without relevant sections.
+
+## Reliable handoffs (when needed)
+
+Explicitly distinguish current required inputs, stable references, optional examples and future outputs; say which unrelated material not to load. Use exact Markdown links or backticked paths in input bullets, and record which path base applies. A missing required input stops dependent work; independent work may continue. Specify the check, its scope, expected evidence, reviewer/tool and failure action. Store the result in existing logs/artifacts or a small record, tied to relevant input/output revisions; stale evidence must be revalidated. Avoid requiring a separate check file or human review for every low-risk step.

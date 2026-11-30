@@ -20,5 +20,8 @@
 - If the task is [task type], read [file/stage].
 - If the task is [task type], read [file/stage].
 
+## Continuity (if needed)
+[Where current state, next action, blocked checks and evidence live; point to existing artifacts.]
+
 ## Safety
 [Destructive changes, approvals, backup policy, and source preservation rules.]

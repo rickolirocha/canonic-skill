@@ -24,6 +24,8 @@ def sha256(path: Path) -> str:
 
 def snapshot(root: Path) -> dict:
     root = root.resolve()
+    if not root.is_dir():
+        raise ValueError("workspace root must be a directory")
     entries = []
     paths = []
     for directory, names, files in os.walk(root, followlinks=False):
@@ -31,15 +33,19 @@ def snapshot(root: Path) -> dict:
         paths.extend(Path(directory) / name for name in names + files if name not in SKIP_DIRS)
     for path in sorted(paths, key=lambda item: item.relative_to(root).as_posix()):
         relative = path.relative_to(root).as_posix()
-        if path.is_dir():
+        if path.is_symlink():
+            entries.append({"path": relative, "type": "symlink", "target": os.readlink(path)})
+        elif path.is_dir():
             entries.append({"path": relative, "type": "dir"})
-        else:
+        elif path.is_file():
             entries.append({
                 "path": relative,
                 "type": "file",
                 "size": path.stat().st_size,
                 "sha256": sha256(path),
             })
+        else:
+            entries.append({"path": relative, "type": "special"})
     return {
         "root": str(root),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -53,6 +59,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="Write snapshot JSON to this path.")
     args = parser.parse_args()
 
+    if not args.root.is_dir():
+        parser.error("workspace root must be a directory")
     data = snapshot(args.root)
     text = json.dumps(data, indent=2, ensure_ascii=False)
     if args.output:

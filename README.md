@@ -44,6 +44,12 @@ Você também pode pedir à canonic para auditar um workspace canônico ou inves
 
 Para outros agentes compatíveis, instale a pasta inteira [`skills/canonic`](skills/canonic) conforme a documentação do agente. A compatibilidade varia.
 
+## O que a canonic verifica
+
+A skill combina padrões opcionais de arquitetura, roteamento a frio, impacto de mudanças, integridade de fontes e handoffs, sem impor novas pastas. Os utilitários locais verificam estrutura, referências Markdown suportadas, índices derivados e trechos literais. Não substituem testes de comportamento, revisão semântica ou controles de acesso.
+
+Para evoluir a própria skill, há um [protocolo de avaliação comparativa](skills/canonic/references/evaluation.md). Resultados experimentais não são presumidos.
+
 ## De onde vêm as ideias
 
 Contexto claro e processos legíveis ajudam a IA a trabalhar com o que importa. Mais agentes podem ajudar em tarefas paralelas; em fluxos sequenciais, mais coordenação também pode atrapalhar.
@@ -53,6 +59,7 @@ Contexto claro e processos legíveis ajudam a IA a trabalhar com o que importa. 
 - [Google Cloud — Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing)
 - [Google Research — Escala de sistemas de agentes](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)
 - [Jake Van Clief e David McDermott — ICM](https://arxiv.org/html/2603.16021v2)
+- [ICM Architect — padrões, navegação e migração](https://github.com/RinDig/icm-architect)
 
 A canonic é independente. O ICM é uma referência e seus modelos são opcionais; a referência ao OKF não implica conformidade com o formato.
 

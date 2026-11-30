@@ -20,6 +20,12 @@ The structure snapshot records paths and hashes, not file contents. Record a sep
 | --- | --- | --- | --- | --- |
 | create | `[path]` | [description] | yes | no |
 
+## Impact (when relevant)
+- Owning source and revision: [path / evidence]
+- Affected / unaffected consumers: [internal, external, unknown]
+- State: [live / legacy / planned / unknown]
+- Migration mapping: [old path -> new path, referrers, case/Unicode collisions, symlinks]
+
 ## Destructive or risky changes
 - [None, or list exact paths and risk.]
 
@@ -27,7 +33,7 @@ The structure snapshot records paths and hashes, not file contents. Record a sep
 [Git checkpoint, copied backup, or explanation.]
 
 ## Validation plan
-- [Command or manual check.]
+- [Content parity, resolved references, cold route, affected behavior; record evidence and revision.]
 
 ## Rollback plan
 [How to undo, if needed.]

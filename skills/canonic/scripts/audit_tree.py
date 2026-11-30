@@ -25,9 +25,9 @@ def iter_tree(root: Path, max_depth: int) -> list[str]:
         )
         for index, child in enumerate(children):
             connector = "`-- " if index == len(children) - 1 else "|-- "
-            suffix = "/" if child.is_dir() else ""
+            suffix = " [symlink]" if child.is_symlink() else "/" if child.is_dir() else ""
             lines.append(prefix + connector + child.name + suffix)
-            if child.is_dir():
+            if not child.is_symlink() and child.is_dir():
                 next_prefix = prefix + ("    " if index == len(children) - 1 else "|   ")
                 walk(child, next_prefix, depth + 1)
 
@@ -66,6 +66,8 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.root.resolve()
+    if not root.is_dir():
+        parser.error("workspace root must be a directory")
     print("Tree")
     print("====")
     print("\n".join(iter_tree(root, args.max_depth)))

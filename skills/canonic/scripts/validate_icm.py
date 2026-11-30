@@ -117,6 +117,10 @@ def validate(root: Path) -> dict:
         else:
             add("correct", "ICM-STAGE-005", stage_context, "Stage CONTEXT.md contains the required contract sections.")
 
+        for section in REQUIRED_STAGE_SECTIONS:
+            if section not in missing and not section_text(text, section).strip():
+                add("error", "ICM-STAGE-006", stage_context, f"Stage section is empty: {section}.")
+
         inputs = section_text(text, "Inputs")
         if "Layer:" not in inputs and "Layer 3" not in inputs and "Layer 4" not in inputs:
             add("warning", "ICM-LAYER-001", stage_context, "Inputs should label whether material is Layer 3 or Layer 4.")

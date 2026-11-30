@@ -1,4 +1,4 @@
-# Proposed ICM Workspace
+# Proposed Workspace
 
 ## Objective
 [What the workspace should produce.]
@@ -11,6 +11,9 @@
 
 ## Missing information
 - [Decision-changing unknown]
+
+## Architecture decision
+[Why this shape fits; sequence, collection, catalog, hybrid, existing layout or simpler option.]
 
 ## Workflow Map
 ```text
@@ -35,12 +38,12 @@ project/
   runs/
 ```
 
-## Stages
+## Stages (only if relevant)
 | Stage | Responsibility | Input | Output | Review |
 | --- | --- | --- | --- | --- |
 | 01 | [one transformation] | [input] | [output] | [review gate] |
 
-## Layer Map
+## Layer Map (only if using ICM)
 | Layer | Location | Function |
 | --- | --- | --- |
 | 0 | `AGENTS.md` | global identity |

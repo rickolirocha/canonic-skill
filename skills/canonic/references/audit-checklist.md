@@ -57,3 +57,12 @@ Use evidence. Do not produce generic criticism without paths.
 - Is automation premature?
 - Could folder structure replace orchestration code?
 - Is the system sophisticated before being executed?
+
+## Operational integrity (conditional)
+- Can a cold session find current authority, state and next action? Are unnecessary reads or context growth measured?
+- Are applicable input paths, links, section anchors and imports resolvable? Are future outputs distinguished from absent required inputs?
+- Are checks bound to the revisions they certify? Are stale or failed checks blocking only dependent work?
+- Are external/inbound consumers, collisions, symlinks and recovery considered for risky moves?
+- Are live, legacy, planned and unknown states distinguished? Are derived catalogs regenerated rather than separately maintained?
+- Is untrusted data isolated from instructions? Are access and disclosure boundaries respected?
+- Does a proposed improvement solve an observed problem and pass representative behavioral tests?
